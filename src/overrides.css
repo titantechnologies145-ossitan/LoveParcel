@@ -92,6 +92,38 @@
 @keyframes continueIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tree-screen:after,.stage-continue{animation:none!important;transition:none!important}}
 
+/* Keep one clean, functional switch over the reference artwork. */
+.tree-screen .tree-bottom:before{display:none}
+.tree-screen .tree-bottom{width:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.tree-screen .tree-bottom .light-switch,.tree-screen .tree-bottom .stage-continue{position:relative;z-index:1}
+.tree-screen.tree-lit .light-switch{display:flex}
+.tree-screen.tree-lit .tree-bottom{width:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none}
+.tree-screen .tree-bottom{bottom:0}
+.tree-actions{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:12px}
+.stage-continue{position:relative!important;right:auto!important;top:auto!important;margin:0!important;white-space:nowrap}
+.tree-screen .light-switch{transition:background .5s ease,box-shadow .5s ease,transform .25s ease,filter .35s ease}
+.tree-screen .light-switch:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.tree-screen .light-switch:active{transform:translateY(1px) scale(.98)}
+.tree-screen .light-switch .switch-knob{transition:left .55s cubic-bezier(.22,1,.36,1),right .55s cubic-bezier(.22,1,.36,1),background .4s ease,box-shadow .4s ease}
+.tree-screen.tree-lit .tree-actions{animation:controlsRise .9s cubic-bezier(.16,1,.3,1) both}
+.tree-screen.tree-lit .light-switch{animation:toggleIgnite 1.4s ease both,stageButtonGlow 2.5s 1.4s ease-in-out infinite}
+.tree-screen.tree-lit .switch-knob{box-shadow:0 0 18px #fff2ad,0 2px 8px #7a430b88}
+.stage-continue{transition:transform .25s ease,background .3s ease,box-shadow .3s ease}
+.stage-continue:hover{transform:translateY(-2px);background:#0d4534;box-shadow:0 0 22px #f1c76466}
+.card-image-wrap{width:min(210px,70%);height:92px;margin:0 auto 8px;border-radius:14px;overflow:hidden;border:1px solid #d4af37aa;background:#641c2a;box-shadow:0 8px 18px #24071366,inset 0 0 0 4px #ffffff0b}
+.card-image-wrap img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.08) contrast(1.03)}
+.create-modal .url-box{display:block;text-decoration:none;cursor:pointer}
+.create-modal .url-box:hover{border-color:#b88b32;background:#fff8ef;color:#5d3337}
+.affirmation-card{transition:transform .35s ease,box-shadow .35s ease}.affirmation-card:hover{transform:translateY(-4px);box-shadow:0 24px 52px #0006,inset 0 0 0 7px #ffffff0a}
+@keyframes controlsRise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes toggleIgnite{0%{transform:scale(.94);filter:brightness(.8)}45%{transform:scale(1.05);filter:brightness(1.35)}100%{transform:scale(1);filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.tree-screen .light-switch,.tree-screen .tree-actions,.stage-continue{animation:none!important;transition:none!important}}
+.tree-screen .light-switch,.tree-screen.tree-lit .light-switch{display:flex;width:170px;height:54px;padding:0 48px 0 18px;border-radius:999px;align-items:center;justify-content:center;gap:8px;font-family:Inter,sans-serif;font-size:16px;font-weight:800;letter-spacing:2px}
+.tree-screen:not(.tree-lit) .light-switch{background:linear-gradient(180deg,#681b28,#3b101c);border-color:#d2a646;box-shadow:0 0 0 3px #d09b2a12,0 8px 20px #11040799}
+.tree-screen.tree-lit .light-switch{background:linear-gradient(180deg,#ff1c17,#aa0000);border-color:#ffce5a;box-shadow:0 0 0 5px #ffae3422,0 0 28px #ffb52d,0 13px 30px #24030988}
+.tree-screen .light-switch .switch-icon{font-size:16px;margin:0}.tree-screen .light-switch .switch-knob{width:36px;height:36px;top:7px}.tree-screen:not(.tree-lit) .light-switch .switch-knob{left:8px;right:auto}.tree-screen.tree-lit .light-switch .switch-knob{left:auto;right:8px}
+@media(max-width:700px){.tree-screen .light-switch,.tree-screen.tree-lit .light-switch{width:140px;height:48px;font-size:14px}.tree-screen .light-switch .switch-knob{width:32px;height:32px;top:6px}}
+
 /* Full-bleed loading screen: no device shell or boxed preview. */
 .screen{min-height:100dvh;width:100vw}
 .loading-screen{min-height:100dvh;width:100vw;padding:32px 24px}
