@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 600" role="img" aria-label="Decorated Christmas tree">
+  <defs><linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#39a875"/><stop offset="1" stop-color="#07523e"/></linearGradient></defs>
+  <path d="M250 50 132 235h47L88 355h69L75 492h350l-82-137h69l-91-120h48Z" fill="url(#t)" stroke="#7bd18b" stroke-opacity=".4" stroke-width="4"/>
+  <path d="M224 493h52v64h-52z" fill="#81472a"/><path d="M128 300q120 70 244 0M102 411q148 86 296 0" fill="none" stroke="#f4d476" stroke-width="8"/>
+  <g fill="#f7d970" stroke="#fff1a5" stroke-width="2"><circle cx="217" cy="196" r="12"/><circle cx="154" cy="338" r="11"/><circle cx="324" cy="329" r="11"/><circle cx="205" cy="410" r="12"/><circle cx="359" cy="431" r="10"/></g>
+  <g fill="#de4d48"><circle cx="280" cy="263" r="11"/><circle cx="255" cy="366" r="11"/><circle cx="135" cy="444" r="10"/></g>
+  <path d="m250 18 9 21 23 2-18 15 6 23-20-12-20 12 6-23-18-15 23-2Z" fill="#ffe48c" stroke="#fff5bd" stroke-width="3"/>
+  <g><rect x="127" y="500" width="48" height="38" rx="4" fill="#c72d38"/><path d="M151 500v38M127 519h48" stroke="#f0d67c" stroke-width="5"/><rect x="326" y="498" width="44" height="35" rx="4" fill="#e1b442"/><path d="M348 498v35M326 516h44" stroke="#9d2831" stroke-width="5"/></g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 430" role="img" aria-label="Festive gift parcel">
+  <defs><linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c24a50"/><stop offset="1" stop-color="#711522"/></linearGradient><linearGradient id="g" x1="0" x2="1"><stop stop-color="#ffe69a"/><stop offset="1" stop-color="#b87b24"/></linearGradient></defs>
+  <ellipse cx="250" cy="380" rx="150" ry="22" fill="#300b18" opacity=".35"/>
+  <path d="M108 170 250 113l142 57v158l-142 62-142-62Z" fill="url(#r)" stroke="#e3bd63" stroke-width="4"/>
+  <path d="m108 170 142 59 142-59M250 229v161" fill="none" stroke="#f1cd75" stroke-width="5"/>
+  <path d="M238 157h24v224h-24z" fill="url(#g)" opacity=".9"/>
+  <path d="m250 116 65-58q31-27 48 4-7 28-42 30l-71 24ZM250 116l-65-58q-31-27-48 4 7 28 42 30l71 24Z" fill="url(#g)" stroke="#f4d27b" stroke-width="4"/>
+  <path d="M250 116c-4-28 11-53 29-65" fill="none" stroke="#fff0af" stroke-width="6"/>
+  <path d="M355 105c45 20 70 60 52 96" fill="none" stroke="#fff7d8" stroke-width="14" stroke-linecap="round"/>
+  <path d="M355 105c45 20 70 60 52 96" fill="none" stroke="#cf2533" stroke-width="7" stroke-dasharray="15 13"/>
+  <g fill="#ffe18b"><circle cx="94" cy="110" r="5"/><circle cx="415" cy="148" r="5"/><circle cx="117" cy="280" r="4"/></g>
+</svg>
