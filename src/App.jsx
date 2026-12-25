@@ -49,7 +49,7 @@ function chime(muted) {
 }
 function LoadingScreen({onDone}) {
  const [canSkip,setCanSkip]=useState(false)
- useEffect(()=>{const finish=setTimeout(onDone,4000);const skip=setTimeout(()=>setCanSkip(true),1000);return()=>{clearTimeout(finish);clearTimeout(skip)}},[onDone])
+ useEffect(()=>{const finish=setTimeout(onDone,6000);const skip=setTimeout(()=>setCanSkip(true),1000);return()=>{clearTimeout(finish);clearTimeout(skip)}},[onDone])
  return <main className="screen loading-screen"><SnowCanvas/><div className="loading-content"><div className="loading-logo-wrap"><img className="artemis-logo" src={assets.artemisLogo} alt="Artemis Technologies"/></div><div className="cane-track" aria-label="Christmas loading progress"><div className="cane-fill"/></div><p className="loading-label">Christmas loading...</p><p className="creator">Created by Jasper <i>•</i> Artemis Technologies</p></div>{canSkip&&<button className="skip-loading" onClick={onDone}>Tap to skip</button>}</main>
 }
 function UnlockGate({from,initialName='',initialRel='',onUnlock}) {
