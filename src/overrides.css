@@ -155,3 +155,6 @@
 .tree-heading{display:none}
 @media(min-width:700px){.tree-art{width:330px}}
 @media(max-height:700px){.tree-art{width:230px}}
+.reply-compose-card{animation:completeCardIn .45s cubic-bezier(.16,1,.3,1) both}
+.reply-compose-card input,.reply-compose-card textarea{color:#4c2b2d;background:#fff;border-color:#e4d6c9}
+.reply-compose-card input{font-weight:600}
