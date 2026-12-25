@@ -90,16 +90,21 @@ function ReplyModal({onClose,from}) {
  const submit=()=>{if(!name.trim()||!reply.trim()){setError('Please add your name and a reply.');return}setError('');setSent(true)}
  return <div className="modal-backdrop" onClick={onClose}><section className="create-modal reply-modal" onClick={e=>e.stopPropagation()}><button className="close" onClick={onClose}><X/></button>{sent?<><div className="reply-success">✦</div><span className="eyebrow">REPLY READY</span><h2>Thanks, {name}.</h2><p className="muted">Your reply to {from} has been prepared.</p><button className="primary full" onClick={onClose}>Done</button></>:<><span className="eyebrow">SEND SOME WARMTH BACK</span><h2>Reply to this wish</h2><p className="muted">Write a kind message back to the person who sent your LoveParcel.</p><label>Your name *</label><input value={name} onChange={e=>setName(safe(e.target.value,60))} placeholder="Your name" autoFocus/><label>Your reply *</label><textarea value={reply} onChange={e=>setReply(safe(e.target.value,500))} placeholder="Thank you for the beautiful Christmas wish..." rows="5"/>{error&&<p className="error">{error}</p>}<button className="primary full" onClick={submit}>Save My Reply <ArrowRight size={16}/></button><p className="fineprint">Your reply stays in this session and is not stored online.</p></>}</section></div>
 }
+function ReplyConfirmModal({onClose,onCreate,onProceed}) {
+ return <div className="modal-backdrop" onClick={onClose}><section className="create-modal reply-confirm-card" onClick={e=>e.stopPropagation()}><div className="reply-confirm-art">♥</div><span className="eyebrow">SPREAD THE LOVE</span><h2>Make sure the joy keeps going.</h2><p className="muted">Before you reply, come back and create your own Christmas wish too. A little warmth is worth passing forward.</p><div className="reply-confirm-actions"><button className="reply-button" onClick={onCreate}>Create First <Gift size={16}/></button><button className="primary" onClick={onProceed}>Proceed to Reply <ArrowRight size={16}/></button></div></section></div>
+}
 export default function App() {
- const [screen,setScreen]=useState(0),[recipient,setRecipient]=useState(defaults.to),[relationship,setRelationship]=useState(defaults.rel),[muted,setMuted]=useState(true),[modal,setModal]=useState(false)
+ const [screen,setScreen]=useState(0),[recipient,setRecipient]=useState(defaults.to),[relationship,setRelationship]=useState(defaults.rel),[muted,setMuted]=useState(true),[modal,setModal]=useState(false),[replyConfirm,setReplyConfirm]=useState(false)
  const finishLoading=React.useCallback(()=>setScreen(s=>s===0?1:s),[])
+ const proceedToReply=()=>{const replyUrl=makeUrl({from:defaults.from,to:recipient,rel:relationship,msg:defaults.msg,theme:defaults.theme,lang:defaults.lang});window.open(`https://wa.me/?text=${encodeURIComponent(`I received your LoveParcel 🎄✨ I wanted to reply: ${replyUrl}`)}`,'_blank','noopener,noreferrer');setReplyConfirm(false)}
  useEffect(()=>{document.documentElement.dataset.theme=defaults.theme},[])
  return <div className={`app theme-${defaults.theme}`}>
  {screen===0&&<LoadingScreen onDone={finishLoading}/>}
  {screen===1&&<UnlockGate from={defaults.from} initialName={defaults.to} initialRel={defaults.rel} onUnlock={(n,r)=>{setRecipient(n);setRelationship(r);setScreen(2)}}/>}
  {screen===2&&<ParcelReveal name={recipient} rel={relationship} from={defaults.from} lang={defaults.lang} theme={defaults.theme} onOpen={()=>setScreen(3)}/>} 
  {screen===3&&<TreeLightsStage muted={muted} setMuted={setMuted} onLight={()=>setScreen(4)}/>}
- {screen===4&&<AffirmationDeck name={recipient} from={defaults.from} rel={relationship} msg={defaults.msg} lang={defaults.lang} onCreate={()=>setModal(true)} onReply={()=>{const replyUrl=makeUrl({from:defaults.from,to:recipient,rel:relationship,msg:defaults.msg,theme:defaults.theme,lang:defaults.lang});window.open(`https://wa.me/?text=${encodeURIComponent(`I received your LoveParcel 🎄✨ I wanted to reply: ${replyUrl}`)}`,'_blank','noopener,noreferrer')}}/>} 
+ {screen===4&&<AffirmationDeck name={recipient} from={defaults.from} rel={relationship} msg={defaults.msg} lang={defaults.lang} onCreate={()=>setModal(true)} onReply={()=>setReplyConfirm(true)}/>} 
  {modal&&<CreateWishModal initial={defaults} onClose={()=>setModal(false)}/>}
+ {replyConfirm&&<ReplyConfirmModal onClose={()=>setReplyConfirm(false)} onCreate={()=>{setReplyConfirm(false);setModal(true)}} onProceed={proceedToReply}/>} 
  </div>
 }
